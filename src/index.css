@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-body text-cocoa-700 antialiased overflow-x-hidden;
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, #ffe3ea 0%, transparent 60%),
+      radial-gradient(50rem 40rem at 100% 20%, #f8ecdd 0%, transparent 60%),
+      radial-gradient(50rem 40rem at 0% 90%, #fde2e8 0%, transparent 60%),
+      #fff8f0;
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply font-script text-2xl sm:text-4xl font-bold text-rose-600 text-center leading-snug;
+    text-shadow: 0 2px 0 #fff, 0 6px 18px rgba(249,168,189,0.5);
+  }
+  .rose-gold-text {
+    background: linear-gradient(135deg, #c98770 0%, #f0c3b0 45%, #c98770 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-soft {
+    @apply rounded-[2rem] border-2 border-gold-300/70 bg-white/80 backdrop-blur-sm shadow-soft;
+  }
+  .perspective { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+}
+
+.burst-particle {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: rise var(--dur, 2.4s) cubic-bezier(.25,.7,.35,1) forwards;
+}
+
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(228,199,168,0.35) 31px,
+    rgba(228,199,168,0.35) 32px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .burst-particle { display: none; }
+}
