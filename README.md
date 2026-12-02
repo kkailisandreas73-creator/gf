@@ -7,9 +7,9 @@ teddy bears, roses, sparkles and hearts, all drawn as inline SVG/CSS (no image f
 
 **Everything you read on the page lives in one file: `src/content.js`.**
 
-1. Replace the two placeholders at the top:
-   - `HER_NAME = '[Όνομα Κοπέλας]'`
-   - `YOUR_NAME = '[Το Όνομά Σου]'`
+1. Change the two names at the top:
+   - `HER_NAME = 'Ζωή μου'`
+   - `YOUR_NAME = 'Andreas'`
 2. Tweak the hero text, the love letter, the 15 messages (`QUOTES`), the 4 flip cards (`REASONS`) and the footer.
 
 ## Run locally
